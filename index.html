@@ -27,6 +27,10 @@ main{max-width:900px;margin:auto;padding:8px 16px 30px}
 .pt:hover{background:var(--bd)}.pt i{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font:600 .75rem/26px sans-serif;text-align:center;font-style:normal}
 .nv{display:flex;justify-content:space-between;padding:16px 4px}.nv button{padding:10px 20px;border-radius:24px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:600}
 footer{text-align:center;padding:26px;color:var(--mut);font-weight:600}
+.detail{margin-top:18px;padding:18px;border:1px solid var(--bd);border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.detail h3{margin:0 0 12px;font-size:1.15rem}
+.dt{margin:0;padding:12px 0;border-top:1px solid var(--bd)}
+.dt strong{display:block;margin-bottom:4px;color:var(--mut);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -129,6 +133,60 @@ var C=[
 ["Biodegradable (paper, food) vs non-biodegradable (plastic, DDT). Biological magnification: harmful chemicals increase in concentration up the food chain (humans highest).","Biodegradable (kagaz, khana) vs non-biodegradable (plastic, DDT). Biological magnification: zehar upar ke levels me zyada jama hota hai (insaan me sabse zyada)."],
 ["Ozone (O₃) layer shields from UV; depleted by CFCs (refrigerators, aerosols). UNEP reduced CFC use in 1987. Ozone hole over Antarctica.","Ozone (O₃) layer UV se bachati hai; CFC (fridge, aerosol) se kam hoti hai. 1987 me UNEP ne CFC ghataya. Ozone hole Antarctica par."],
 ["Manage waste: reduce, reuse, recycle; use dustbins, composting, avoid plastic.","Waste management: reduce, reuse, recycle; dustbin, composting, plastic se bacho."]]]];
+var E=[
+[
+["A chemical equation is a short way to describe a reaction. The arrow means reactants change into products; the conditions written above it (heat, light or a catalyst) explain what is needed for the change. Balancing changes only the number of molecules, never the chemical formula.","Chemical equation reaction ko short me dikhati hai. Arrow ka matlab reactants badalkar products bante hain; arrow ke upar heat, light ya catalyst ki condition likhi ja sakti hai. Balance karte waqt molecules ki sankhya badalte hain, formula nahi."],
+["In a redox reaction, oxidation and reduction happen together because electrons or oxygen/hydrogen are transferred. For example, when iron displaces copper from copper sulphate, iron is oxidised while copper ions are reduced to copper metal.","Redox reaction me oxidation aur reduction saath hote hain, kyunki electron ya oxygen/hydrogen ka transfer hota hai. Jaise iron, copper sulphate se copper ko hataata hai: iron oxidise hota hai aur copper ions reduce hokar copper metal bante hain."]
+],
+[
+["Acids show acidic behaviour in water because they form H₃O⁺ ions; bases form OH⁻ ions in water. This is why dry HCl gas does not change dry litmus, but aqueous HCl does. The strength of an acid depends on how much it ionises, not simply on how concentrated it is.","Acid pani me H₃O⁺ ions banata hai aur base OH⁻ ions; isi wajah se unke properties dikhte hain. Isliye dry HCl gas dry litmus ka rang nahi badalti, lekin pani wala HCl badalta hai. Acid ki strength ionisation par depend karti hai, sirf concentration par nahi."],
+["The pH scale is logarithmic: a change of one pH unit means a tenfold change in hydrogen-ion concentration. Neutralisation is useful in everyday life—for example, antacids reduce excess stomach acid, while lime can help treat acidic soil.","pH scale logarithmic hoti hai: pH me 1 unit ka farq hydrogen-ion concentration me 10 guna farq hota hai. Neutralisation rozmarra me kaam aati hai—antacid pet ke extra acid ko kam karta hai aur lime acidic mitti ko treat karne me madad karta hai."]
+],
+[
+["A metal’s position in the reactivity series helps predict its reactions. A more reactive metal can displace a less reactive metal from its salt solution; metals above hydrogen can generally release hydrogen from dilute acids. These patterns help us choose suitable extraction methods.","Reactivity series se metal ke reactions ka andaaza lagta hai. Zyada reactive metal, kam reactive metal ko uske salt solution se hata sakta hai; hydrogen se upar ke metals aam taur par dilute acid se hydrogen gas nikalte hain. Isi se extraction ka tareeka chuna jaata hai."],
+["Ionic compounds contain oppositely charged ions held by strong electrostatic attraction. A large amount of heat is needed to separate the ions, so they have high melting points. The ions can move and carry current only when the compound is molten or dissolved in water.","Ionic compounds me opposite charge wale ions ek-doosre ko mazbooti se attract karte hain. Ions ko alag karne ke liye zyada heat chahiye, isliye melting point high hota hai. Ions molten ya pani me dissolved hon tabhi move karke current le ja sakte hain."]
+],
+[
+["Carbon forms four covalent bonds by sharing electrons. Its ability to bond with other carbon atoms (catenation) allows long chains, branches and rings, while different functional groups give compounds different characteristic properties.","Carbon electrons share karke chaar covalent bonds bana sakta hai. Carbon ka doosre carbon atoms se judna (catenation) lambi chain, branches aur rings banata hai; alag functional groups se compounds ke properties bhi alag hote hain."],
+["Soap molecules have a water-loving head and an oil-loving tail. The tails surround greasy dirt to form micelles, which can then be washed away by water. Hard water contains calcium and magnesium ions that form insoluble scum with soap, so detergent works better in it.","Soap molecule ka ek hissa pani ko aur doosra tel ko attract karta hai. Oil-loving tails chikni gandagi ko gherkar micelles banati hain, jo pani se dhul jaate hain. Hard water ke calcium aur magnesium ions soap ke saath scum banate hain, isliye detergent zyada achha kaam karta hai."]
+],
+[
+["Photosynthesis stores light energy as chemical energy in glucose. Stomata allow carbon dioxide to enter and oxygen to leave, while roots supply water. The food made by leaves is transported to other parts of the plant for growth and energy.","Photosynthesis me light energy glucose ke andar chemical energy ke roop me store hoti hai. Stomata se carbon dioxide andar aur oxygen bahar jaati hai, jabki roots pani deti hain. Patton ka banaya food plant ke doosre hisson tak pahunchta hai."],
+["The small intestine is adapted for absorption: its inner surface has many villi, giving a large area through which digested nutrients enter the blood. In the lungs, thin-walled alveoli and their rich blood supply make oxygen and carbon dioxide exchange quick and efficient.","Small intestine absorption ke liye bana hai: andar ke villi surface area badhate hain, jahan se digested nutrients blood me jaate hain. Lungs ke patli deewar wale alveoli aur unki blood supply oxygen-carbon dioxide ka exchange tez banate hain."]
+],
+[
+["A reflex arc provides a fast protective response. The spinal cord can coordinate a simple action without waiting for conscious processing by the brain; the brain is informed as well, so we become aware of what happened.","Reflex arc jaldi protective response deta hai. Spinal cord simple action ko brain ke conscious decision ka intezar kiye bina coordinate kar sakta hai; brain ko bhi information milti hai, isliye hume baad me pata chalta hai."],
+["Nervous messages are fast and usually short-lived, while hormones travel in blood and can act more slowly for longer periods. Together, the nervous and endocrine systems coordinate body activities and help maintain stable internal conditions.","Nervous messages tez aur aam taur par thodi der ke liye hote hain; hormones blood se jaakar dheere lekin zyada der tak kaam kar sakte hain. Dono systems milkar body ke kaam coordinate karte hain aur andar ka balance banaye rakhte hain."]
+],
+[
+["Asexual reproduction involves one parent and usually produces offspring very similar to that parent. Sexual reproduction combines genetic material from two parents, creating more variation. Variation can help a population survive when its environment changes.","Asexual reproduction me aam taur par ek parent hota hai aur offspring uske bahut milte-julte hote hain. Sexual reproduction me do parents ka genetic material milta hai, isliye variation zyada hota hai. Environment badalne par variation population ko survive karne me madad de sakta hai."],
+["After fertilisation, the zygote divides repeatedly and develops into an embryo. In humans, the uterus provides a place for implantation and development, while the placenta allows exchange of nutrients, oxygen and wastes between the mother and embryo.","Fertilisation ke baad zygote baar-baar divide hokar embryo banta hai. Insaan me uterus implantation aur growth ki jagah deta hai; placenta mother aur embryo ke beech nutrients, oxygen aur waste ka exchange karta hai."]
+],
+[
+["In a monohybrid cross, each parent passes one allele for a trait to the offspring. A dominant allele can show its effect even when paired with a recessive allele; the recessive trait appears when both inherited alleles are recessive.","Monohybrid cross me har parent trait ka ek allele offspring ko deta hai. Dominant allele, recessive allele ke saath hone par bhi apna effect dikha sakta hai; recessive trait tab dikhta hai jab dono alleles recessive hon."],
+["Inherited traits are carried in DNA, but not every difference is inherited. For example, a scar acquired during life does not normally change the DNA in reproductive cells and is therefore not passed to offspring.","Inherited traits DNA me hote hain, lekin har antar virasat me nahi milta. Jaise zindagi me bana scar aam taur par reproductive cells ke DNA ko nahi badalta, isliye offspring ko inherit nahi hota."]
+],
+[
+["For mirrors and lenses, the sign convention keeps calculations consistent: measure distances from the pole or optical centre, and assign signs according to the direction of light and whether a point is real or virtual. Draw a ray diagram first to check whether the answer is physically sensible.","Mirror aur lens me sign convention calculations ko consistent rakhta hai: distance pole ya optical centre se naapte hain aur light ki direction aur image real/virtual hone ke hisaab se sign dete hain. Pehle ray diagram banane se answer ko samajhna aasaan hota hai."],
+["Refraction occurs because light changes speed when it enters a different medium. A convex lens can bring parallel rays together, while a concave lens spreads them out; the image formed depends on object position and lens type.","Refraction tab hota hai jab doosre medium me jaakar light ki speed badalti hai. Convex lens parallel rays ko ikattha karta hai, concave lens unhe phailata hai; image object ki position aur lens ke type par depend karti hai."]
+],
+[
+["The eye focuses light on the retina by changing the curvature of its lens. Ciliary muscles alter the lens shape: it becomes thicker to focus on nearby objects and thinner for distant objects. A vision defect occurs when the image does not focus on the retina.","Aankh lens ka shape badalkar light ko retina par focus karti hai. Ciliary muscles paas ki cheez dekhne ke liye lens ko mota aur door ki cheez ke liye patla karti hain. Jab image retina par focus nahi hoti tab vision defect hota hai."],
+["White light contains many colours with different wavelengths. In a prism or raindrop, they bend by different amounts and separate; in the atmosphere, shorter blue wavelengths scatter more strongly than longer red wavelengths.","White light me alag wavelengths ke kai rang hote hain. Prism ya rain drop me har rang alag matra me mudta hai aur alag dikhne lagta hai; atmosphere me chhoti blue wavelength, lambi red wavelength se zyada scatter hoti hai."]
+],
+[
+["Current is the rate at which electric charge flows. In a circuit, a cell creates a potential difference that pushes charge through components; resistance opposes this flow. Ohm’s law describes their relationship for a conductor when its temperature stays constant.","Current electric charge ke flow ki rate hai. Cell ka potential difference charge ko circuit me chalata hai, jabki resistance us flow ka virodh karta hai. Temperature constant ho to conductor ke liye Ohm’s law inka sambandh batata hai."],
+["In a series circuit, the same current passes through every component, so one break stops the whole circuit. In parallel, each branch has the same voltage and works independently; this is why household appliances are connected in parallel.","Series circuit me har component se wahi current guzarta hai, isliye ek jagah break ho to poora circuit rukta hai. Parallel circuit ki har branch par same voltage hota hai aur branches independently chalti hain; isi liye ghar ke appliances parallel me hote hain."]
+],
+[
+["A current-carrying wire produces a magnetic field around it. The field’s direction can be found with the right-hand thumb rule, and its strength depends on current and distance. A coil combines the fields from its turns, producing a stronger field like that of a bar magnet.","Current-carrying wire ke aas-paas magnetic field banti hai. Right-hand thumb rule se direction milti hai; field ki strength current aur distance par depend karti hai. Coil ke turns ki fields judkar bar magnet jaisi mazboot field bana sakti hain."],
+["A motor uses the force on a current-carrying conductor in a magnetic field to create motion. A generator uses electromagnetic induction: moving a coil or magnet changes the magnetic field through the coil and induces current.","Motor magnetic field me current-carrying conductor par lagne wale force se motion banata hai. Generator electromagnetic induction use karta hai: coil ya magnet ko hilane se coil ke through magnetic field badalti hai aur current induce hota hai."]
+],
+[
+["Energy moves through an ecosystem as organisms eat one another, but much energy is used in life processes or lost as heat at each step. Only a small fraction reaches the next trophic level, which limits the length of food chains.","Ecosystem me organisms ke khane se energy aage jaati hai, lekin har step par kaafi energy life processes me use ya heat ke roop me lose hoti hai. Thodi si energy hi agle trophic level tak pahunchti hai, isliye food chains chhoti hoti hain."],
+["Decomposers break down dead organisms and wastes, returning nutrients to the environment for reuse. Non-biodegradable chemicals may remain for a long time and become more concentrated in organisms higher up a food chain, including humans.","Decomposers dead organisms aur waste ko todkar nutrients environment me lautate hain, jo dobara use ho sakte hain. Non-biodegradable chemicals lambe samay tak rehte hain aur food chain ke upar ke organisms—insaan samet—me zyada concentrate ho sakte hain."]
+]
+];
 var L=0,I=0,R=document.documentElement;
 var tabs=document.getElementById("tabs"),m=document.getElementById("m");
 function show(){
@@ -136,7 +194,9 @@ tabs.innerHTML="";
 C.forEach(function(c,i){var b=document.createElement("button");b.className="tab"+(i==I?" on":"");b.textContent=(i+1)+". "+c[L];if(i==I)b.style.background=c[2];b.onclick=function(){I=i;show();window.scrollTo({top:0,behavior:"smooth"})};tabs.appendChild(b)});
 var c=C[I],h="<div class='ch'><h2 style='background:linear-gradient(135deg,"+c[2]+",#7c3aed)'>Chapter "+(I+1)+": "+c[L]+"</h2>";
 c[3].forEach(function(p,j){h+="<p class='pt'><i style='background:"+c[2]+"'>"+(j+1)+"</i><span>"+p[L]+"</span></p>"});
-h+="</div><div class='nv'>"+(I>0?"<button id='pv'>← Prev</button>":"<span></span>")+(I<12?"<button id='nx'>Next →</button>":"")+"</div>";
+h+="</div><section class='detail'><h3>📘 "+(L?"Concepts ko aur samjhein":"Concepts in Detail")+"</h3>";
+E[I].forEach(function(p,j){h+="<p class='dt'><strong>"+(L?"Extra explanation ":"Extra explanation ")+ (j+1)+"</strong>"+p[L]+"</p>"});
+h+="</section><div class='nv'>"+(I>0?"<button id='pv'>← Prev</button>":"<span></span>")+(I<12?"<button id='nx'>Next →</button>":"")+"</div>";
 m.innerHTML=h;
 var pv=document.getElementById("pv"),nx=document.getElementById("nx");
 if(pv)pv.onclick=function(){I--;show();window.scrollTo(0,0)};
