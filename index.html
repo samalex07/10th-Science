@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10th Science Notes</title>
+<meta name="claude:search" content="Colourful bilingual (English and Hinglish) Class 10 Science revision notes covering all 13 NCERT chapters. Has day and night mode and chapter tabs. Looks like a student study site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--tx:#111;--mut:#666;--bd:#ddd;--sh:0 8px 28px rgba(0,0,0,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0a0a0a;--card:#171717;--tx:#f2f2f2;--mut:#999;--bd:#2e2e2e;--sh:0 8px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Poppins","Segoe UI",system-ui,sans-serif;line-height:1.65;transition:background .4s,color .4s}
+header{text-align:center;padding:42px 16px 24px;background:var(--tx);color:var(--bg);border-radius:0 0 36px 36px;transition:.4s}
+h1{margin:0;font-size:clamp(1.9rem,6vw,3.2rem)}header p{margin:8px 0 0;opacity:.95}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;background:var(--bg);backdrop-filter:blur(8px)}
+button{font:inherit;cursor:pointer;border:0;transition:.25s}
+.tg{padding:9px 18px;border-radius:30px;background:var(--card);color:var(--tx);box-shadow:var(--sh);font-weight:600}
+.tg:hover{transform:translateY(-2px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 14px;max-width:1100px;margin:auto}
+.tab{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);color:var(--tx);border:2px solid var(--bd);font-weight:600;font-size:.85rem}
+.tab.on{background:var(--tx);color:var(--bg);border-color:transparent;transform:scale(1.06)}
+main{max-width:900px;margin:auto;padding:8px 16px 30px}
+.ch{border-radius:24px;background:var(--card);box-shadow:var(--sh);overflow:hidden;animation:up .45s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ch h2{margin:0;padding:22px;background:var(--tx);color:var(--bg);font-size:1.35rem}
+.pt{margin:0;padding:14px 22px;border-bottom:1px solid var(--bd);display:flex;gap:12px;transition:background .2s}
+.pt:hover{background:var(--bd)}.pt i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tx);color:var(--bg);font:600 .75rem/26px sans-serif;text-align:center;font-style:normal}
+.nv{display:flex;justify-content:space-between;padding:16px 4px}.nv button{padding:10px 20px;border-radius:24px;background:var(--tx);color:var(--bg);font-weight:600}
+footer{text-align:center;padding:26px;color:var(--mut);font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>🔬 10th Science Notes</h1><p id="sub">All 13 chapters · quick revision · exam-ready</p></header>
+<div class="bar"><button class="tg" id="lg">🌐 Hinglish</button><button class="tg" id="th">🌙 Night Mode</button></div>
+<div class="tabs" id="tabs"></div>
+<main id="m"></main>
+<footer>Made by Abhi 💜</footer>
+<script>
+var C=[
+["Chemical Reactions & Equations","Chemical Reactions aur Equations","#ef4444",[
+["Chemical change = new substance forms. Signs: colour change, gas evolution, precipitate, temperature or state change.","Chemical change me nayi cheez banti hai. Signs: colour badalna, gas nikalna, precipitate banna, temperature ya state change."],
+["A balanced equation follows Law of Conservation of Mass: atoms on both sides must be equal.","Balanced equation Law of Conservation of Mass follow karti hai: dono side atoms barabar hone chahiye."],
+["Combination: A+B→AB (CaO+H₂O→Ca(OH)₂). Decomposition: AB→A+B (thermal, electrolytic, photolytic e.g. 2AgCl→2Ag+Cl₂).","Combination: A+B→AB (CaO+H₂O→Ca(OH)₂). Decomposition: AB→A+B (heat, electricity ya light se, jaise 2AgCl→2Ag+Cl₂)."],
+["Displacement: more reactive metal replaces less reactive (Fe+CuSO₄→FeSO₄+Cu). Double displacement: ions exchange, often a precipitate (Na₂SO₄+BaCl₂→BaSO₄↓+2NaCl).","Displacement: reactive metal kam reactive ko hata deta hai (Fe+CuSO₄→FeSO₄+Cu). Double displacement: ions ki adla-badli, aksar precipitate banta hai."],
+["Exothermic releases heat (burning, respiration, CaO+H₂O). Endothermic absorbs heat (photosynthesis, Ba(OH)₂+NH₄Cl).","Exothermic me heat nikalti hai (jalna, respiration). Endothermic me heat absorb hoti hai (photosynthesis)."],
+["Oxidation = gain of oxygen / loss of hydrogen. Reduction = loss of oxygen / gain of hydrogen. Together: redox.","Oxidation = oxygen milna / hydrogen jaana. Reduction = oxygen jaana / hydrogen milna. Dono saath = redox."],
+["Corrosion: rusting of iron, black coating on silver, green on copper. Rancidity: oxidation of fats/oils; prevent with antioxidants, airtight packing, nitrogen flushing.","Corrosion: iron me zang, silver pe kala, copper pe hara coating. Rancidity: fats/oils ka oxidation; bachav: antioxidants, airtight packing, nitrogen gas."]]],
+["Acids, Bases & Salts","Acids, Bases aur Salts","#f97316",[
+["Acids turn blue litmus red (sour, H⁺ in water). Bases turn red litmus blue (bitter, soapy, OH⁻). Olfactory indicators: onion, vanilla, clove.","Acid blue litmus ko red karta hai (khatta, H⁺). Base red litmus ko blue karta hai (kadwa, chikna, OH⁻). Olfactory indicators: pyaaz, vanilla, laung."],
+["Acid + metal → salt + H₂ (pop sound). Acid + metal carbonate → salt + CO₂ + H₂O (lime water turns milky). Acid + base → salt + water (neutralisation).","Acid + metal → salt + H₂ (pop awaaz). Acid + carbonate → salt + CO₂ + H₂O (lime water doodhiya). Acid + base → salt + water (neutralisation)."],
+["pH scale 0–14: below 7 acidic, 7 neutral, above 7 basic. Strong acid/base ionise fully. Dilution is exothermic: always add acid to water.","pH scale 0–14: 7 se kam acidic, 7 neutral, 7 se zyada basic. Dilution me hamesha acid ko water me daalo."],
+["pH in life: stomach HCl (antacid cures acidity), tooth decay below pH 5.5, acid rain below 5.6, bee sting (use baking soda), nettle sting (use dock leaf).","Life me pH: pet ka HCl (antacid), tooth decay pH 5.5 se niche, acid rain pH 5.6 se niche, bee sting pe baking soda lagao."],
+["Common salt NaCl → chlor-alkali: 2NaCl+2H₂O→2NaOH+Cl₂+H₂. Bleaching powder CaOCl₂ (Cl₂ + slaked lime) is used for bleaching and disinfecting water.","Namak NaCl se chlor-alkali process me NaOH, Cl₂, H₂ bante hain. Bleaching powder CaOCl₂ bleaching aur pani saaf karne me kaam aata hai."],
+["Baking soda NaHCO₃: antacid, baking powder (+tartaric acid). Washing soda Na₂CO₃·10H₂O: cleaning, hard water softening.","Baking soda NaHCO₃: antacid, baking powder. Washing soda Na₂CO₃·10H₂O: safai, hard water softening."],
+["Water of crystallisation: CuSO₄·5H₂O (blue→white on heating). Gypsum CaSO₄·2H₂O; Plaster of Paris CaSO₄·½H₂O sets into gypsum, used for casts and toys.","Water of crystallisation: CuSO₄·5H₂O (heat se blue→white). Gypsum CaSO₄·2H₂O; Plaster of Paris CaSO₄·½H₂O, plaster aur khilone me use."]]],
+["Metals & Non-metals","Metals aur Non-metals","#eab308",[
+["Metals: lustrous, malleable, ductile, good conductors, sonorous, high melting point (exceptions: Na, K soft; Hg liquid; Ga, Cs melt in hand). Non-metals: brittle, poor conductors (graphite and iodine exceptions).","Metals: chamakdar, malleable, ductile, conductor, sonorous. Exceptions: Na, K naram; Hg liquid. Non-metals: brittle, kharab conductor (graphite exception)."],
+["Reactivity series: K>Na>Ca>Mg>Al>Zn>Fe>Pb>H>Cu>Hg>Ag>Au. Na/K stored in kerosene; Mg, Al, Zn, Fe react with steam; Cu, Ag, Au do not react with acids.","Reactivity series: K>Na>Ca>Mg>Al>Zn>Fe>Pb>H>Cu>Hg>Ag>Au. Na/K kerosene me rakhte hain; Cu, Ag, Au acid se react nahi karte."],
+["Metal oxides are basic (Al₂O₃, ZnO amphoteric). Non-metal oxides are acidic. Aqua regia (3 HCl:1 HNO₃) dissolves gold and platinum.","Metal oxide basic (Al₂O₃, ZnO amphoteric). Non-metal oxide acidic. Aqua regia (3 HCl:1 HNO₃) gold aur platinum ko ghula deta hai."],
+["Ionic compounds: formed by electron transfer, hard, brittle, high m.p., soluble in water, conduct in molten/aqueous state.","Ionic compounds: electron transfer se bante hain, hard, brittle, high melting point, pani me ghulte hain, molten/aqueous me current."],
+["Extraction: enrichment of ore → low activity (Hg, Cu): heat; middle (Zn, Fe, Pb): roasting/calcination then reduction by carbon; high (Na, Al): electrolysis. Thermite: Fe₂O₃+2Al→2Fe+Al₂O₃ (welding rails).","Extraction: ore enrichment → kam reactive: garam karna; beech wale: roasting/calcination phir carbon se reduction; zyada reactive: electrolysis. Thermite reaction rail jodne me."],
+["Refining by electrolysis: impure metal anode, pure metal cathode. Corrosion prevention: painting, oiling, galvanisation (zinc coating), alloying. Alloys: brass, bronze, steel, solder, amalgam.","Refining: electrolysis me impure metal anode, pure metal cathode. Zang se bachav: paint, oil, galvanisation, alloy. Alloys: brass, bronze, steel, solder, amalgam."]]],
+["Carbon & its Compounds","Carbon aur uske Compounds","#22c55e",[
+["Carbon is tetravalent and shows catenation (self-linking), forming chains, branches, rings. Compounds are covalent: low m.p./b.p., poor conductors.","Carbon tetravalent hai aur catenation dikhata hai (chain, branch, ring). Compounds covalent: low melting/boiling point, bijli ke kharab conductor."],
+["Allotropes: diamond (hardest, 3D), graphite (slippery, conducts), fullerene C-60 (football shape).","Allotropes: diamond (sabse hard), graphite (chikna, conductor), fullerene C-60 (football jaisa)."],
+["Saturated: alkanes CₙH₂ₙ₊₂ (single bond). Unsaturated: alkenes CₙH₂ₙ (double), alkynes CₙH₂ₙ₋₂ (triple). Homologous series differs by CH₂ (14 u).","Saturated: alkane (single bond), Unsaturated: alkene (double), alkyne (triple). Homologous series me har member CH₂ (14 u) se alag."],
+["Functional groups: –OH alcohol, –CHO aldehyde, >C=O ketone, –COOH carboxylic acid, halo (–Cl, –Br). IUPAC naming: prefix + word root + suffix.","Functional groups: –OH alcohol, –CHO aldehyde, >C=O ketone, –COOH carboxylic acid, halo. IUPAC naam: prefix + word root + suffix."],
+["Reactions: combustion; oxidation (alkaline KMnO₄ turns alcohol to acid); addition (hydrogenation with Ni catalyst makes vegetable ghee); substitution (with Cl₂ in sunlight).","Reactions: combustion; oxidation; addition (Ni catalyst se hydrogenation, vanaspati ghee); substitution (sunlight me Cl₂)."],
+["Ethanol C₂H₅OH: reacts with Na giving H₂; dehydrates to ethene with conc. H₂SO₄; harmful when drunk (denatured alcohol). Ethanoic acid CH₃COOH: vinegar 5–8%, freezing m.p. 290 K (glacial); reacts with carbonates giving CO₂.","Ethanol Na se H₂ deta hai; conc. H₂SO₄ se ethene banta hai. Ethanoic acid: siraka 5–8%, glacial acetic acid; carbonate se CO₂ deta hai."],
+["Esterification: acid + alcohol → ester (sweet smell). Saponification: ester + NaOH → soap + alcohol.","Esterification: acid + alcohol → ester (meethi khushboo). Saponification: ester + NaOH → soap + alcohol."],
+["Soap = sodium/potassium salt of long-chain fatty acids; cleans via micelles (hydrophobic tail in oil). Soap forms scum in hard water; detergents don’t.","Soap lambi fatty acid ka salt hai; micelle banakar gandagi hatata hai. Hard water me soap scum banata hai, detergent nahi."]]],
+["Life Processes","Life Processes","#14b8a6",[
+["Nutrition: autotrophic (photosynthesis 6CO₂+12H₂O→C₆H₁₂O₆+6O₂+6H₂O in chloroplast; chlorophyll, light, CO₂ via stomata) and heterotrophic (holozoic, saprotrophic, parasitic).","Nutrition: autotrophic (photosynthesis: chloroplast, chlorophyll, light, stomata se CO₂) aur heterotrophic (holozoic, saprotrophic, parasitic)."],
+["Human digestion: mouth (amylase) → oesophagus → stomach (HCl, pepsin, mucus) → small intestine (bile emulsifies fats, trypsin, lipase; villi absorb) → large intestine (water absorption).","Digestion: mouth (amylase) → stomach (HCl, pepsin, mucus) → small intestine (bile, trypsin, lipase, villi se absorption) → large intestine (pani absorb)."],
+["Respiration: aerobic (glucose→CO₂+H₂O+38 ATP, in mitochondria) and anaerobic (yeast→ethanol+CO₂; muscles→lactic acid, causes cramps). ATP is energy currency.","Respiration: aerobic (mitochondria me, zyada ATP) aur anaerobic (yeast: ethanol+CO₂, muscle: lactic acid, cramps). ATP energy currency hai."],
+["Human breathing: nostrils→pharynx→larynx→trachea→bronchi→alveoli (gas exchange). Haemoglobin carries O₂; CO₂ is carried dissolved in blood.","Saans: nose→pharynx→larynx→trachea→bronchi→alveoli (gas exchange). Haemoglobin O₂ le jaata hai; CO₂ blood me ghulkar."],
+["Heart: 4 chambers, double circulation (pulmonary + systemic). Arteries thick walls, veins valves, capillaries one-cell thin. Blood pressure ~120/80 mm Hg. Lymph carries fats and returns fluid.","Heart: 4 chambers, double circulation. Arteries moti diwar, veins me valves, capillaries patli. BP ~120/80 mm Hg. Lymph fats le jaata hai."],
+["Plants transport: xylem (water, minerals; transpiration pull, root pressure), phloem (food, translocation using ATP).","Plant transport: xylem (pani, minerals; transpiration pull), phloem (khana, translocation, ATP se)."],
+["Excretion: kidneys’ nephron filter blood (glomerulus + Bowman’s capsule), selective reabsorption, urine stored in bladder. Dialysis in kidney failure. Plants: transpiration, resins, gums, leaf fall.","Excretion: kidney ka nephron blood filter karta hai (glomerulus + Bowman’s capsule), reabsorption, urine bladder me. Kidney fail hone par dialysis. Plants: resin, gum, patte girna."]]],
+["Control & Coordination","Control aur Coordination","#3b82f6",[
+["Neuron: dendrite → cell body → axon → synapse (impulse travels electro-chemically). Receptors sense, effectors act.","Neuron: dendrite → cell body → axon → synapse. Receptors sense karte hain, effectors kaam karte hain."],
+["Reflex action: quick, involuntary, spinal cord. Reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector.","Reflex action: tez, involuntary, spinal cord se. Reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector."],
+["Brain: fore-brain (cerebrum: thinking, memory; hunger centre), mid-brain, hind-brain (cerebellum: balance; medulla: involuntary actions such as BP, vomiting). Protected by skull and cerebrospinal fluid.","Brain: fore-brain (cerebrum: sochna, yaadasht), mid-brain, hind-brain (cerebellum: balance; medulla: BP, ulti). Skull aur CSF se surakshit."],
+["Plant hormones: auxin (cell elongation, bends to light), gibberellin (stem growth), cytokinin (cell division, fruits/seeds), abscisic acid (inhibits growth, wilting). Tropisms: phototropism, geotropism, hydrotropism, chemotropism.","Plant hormones: auxin (lambai, light ki taraf mudna), gibberellin (stem growth), cytokinin (cell division), abscisic acid (growth rokta hai). Tropism: photo, geo, hydro, chemo."],
+["Animal hormones: thyroxine (iodine; goitre), insulin (pancreas; low → diabetes), growth hormone (pituitary), adrenaline (emergency), testosterone, oestrogen. Feedback mechanism regulates levels.","Animal hormones: thyroxine (iodine, goitre), insulin (pancreas, diabetes), growth hormone (pituitary), adrenaline (emergency). Feedback se level control hota hai."]]],
+["How do Organisms Reproduce?","Jeev Reproduce kaise karte hain?","#a855f7",[
+["DNA copying makes variation, important for species survival. Asexual: fission (Amoeba binary, Plasmodium multiple), fragmentation (Spirogyra), regeneration (Hydra, Planaria), budding (Hydra, yeast), spore formation (Rhizopus).","DNA copying se variation aata hai, species bachti hai. Asexual: fission (Amoeba), fragmentation (Spirogyra), regeneration (Planaria), budding (Hydra), spore formation (Rhizopus)."],
+["Vegetative propagation: roots, stems, leaves (Bryophyllum); grafting, layering, tissue culture. Advantages: faster, same traits, seedless plants.","Vegetative propagation: jad, tana, patte (Bryophyllum); grafting, layering, tissue culture. Fayde: tez, same traits, seedless paudhe."],
+["Flower parts: sepals, petals, stamen (anther, filament: male), pistil (stigma, style, ovary: female). Pollination (self/cross) → pollen tube → fertilisation → zygote → seed; ovary → fruit.","Flower: sepal, petal, stamen (anther, filament: male), pistil (stigma, style, ovary: female). Pollination → pollen tube → fertilisation → zygote → seed; ovary → fruit."],
+["Human male: testes (testosterone), vas deferens, urethra, prostate. Female: ovaries (one egg/month), fallopian tube (fertilisation), uterus (implantation), placenta nourishes embryo. If no fertilisation, menstruation (~28 days).","Male: testes (testosterone), vas deferens, urethra. Female: ovary (mahine me 1 egg), fallopian tube (fertilisation), uterus (implantation), placenta embryo ko poshan. Fertilisation na ho to menstruation (~28 din)."],
+["Puberty: sexual maturity. Contraception: barrier (condom), pills, IUCD, surgery (vasectomy, tubectomy). Diseases: bacterial (gonorrhoea, syphilis) and viral (warts, HIV-AIDS). Condom also prevents STIs. Female foeticide is illegal.","Puberty: sexual maturity. Contraception: condom, pills, copper-T, surgery (vasectomy, tubectomy). STIs: gonorrhoea, syphilis, warts, HIV-AIDS. Condom STI se bhi bachata hai. Female foeticide illegal hai."]]],
+["Heredity","Heredity (Aanuvanshikta)","#ec4899",[
+["Heredity: transfer of traits from parents; variation: differences among individuals. Variations arise from DNA copying errors and sexual reproduction.","Heredity: mata-pita se gun milna; variation: jeevon me antar. DNA copying errors aur sexual reproduction se variation aata hai."],
+["Mendel (pea plant): monohybrid cross TT×tt → F₁ all tall; F₂ ratio 3 tall : 1 dwarf (phenotype), genotype 1:2:1. Dominant and recessive traits.","Mendel (matar ke paudhe): monohybrid cross TT×tt → F₁ sab lambe; F₂ me 3:1 (phenotype), genotype 1:2:1. Dominant aur recessive trait."],
+["Dihybrid cross (round yellow × wrinkled green) → F₂ ratio 9:3:3:1; traits are inherited independently.","Dihybrid cross → F₂ me 9:3:3:1; traits independent inherit hote hain."],
+["Each trait is controlled by two copies (one from each parent). Traits are expressed through proteins made from genes on DNA in chromosomes.","Har trait ki 2 copies hoti hain (maa aur papa se). Genes DNA par hote hain, jo protein bana kar trait dikhate hain."],
+["Sex determination in humans: 22 pairs autosomes + 1 pair sex chromosomes. Female XX, male XY. Father’s sperm (X or Y) decides baby’s sex, so 50% chance each.","Human sex determination: 22 pair autosomes + 1 pair sex chromosomes. Female XX, male XY. Papa ka sperm (X ya Y) baby ka sex decide karta hai, 50% chance."]]],
+["Light: Reflection & Refraction","Light: Reflection aur Refraction","#f43f5e",[
+["Laws of reflection: angle i = angle r; incident ray, normal and reflected ray lie in one plane. Plane mirror image: virtual, erect, same size, laterally inverted.","Reflection ke laws: i = r; incident ray, normal aur reflected ray ek hi plane me. Plane mirror image: virtual, seedhi, same size, lateral inversion."],
+["Spherical mirrors: concave (converging) and convex (diverging). Centre of curvature C, pole P, principal focus F, f = R/2.","Spherical mirror: concave (converging), convex (diverging). C, P, F; f = R/2."],
+["Concave mirror images: object at infinity → point image at F; beyond C → real, inverted, diminished; at C → same size; between C and F → real, enlarged; at F → infinity; between P and F → virtual, erect, enlarged. Convex: always virtual, erect, diminished.","Concave mirror: object infinity pe → F par point image; C ke pare → real, ulti, chhoti; C par → same size; C–F ke beech → real, badi; F par → infinity; P–F beech → virtual, seedhi, badi. Convex: hamesha virtual, seedhi, chhoti."],
+["Mirror formula 1/v + 1/u = 1/f. Magnification m = h′/h = −v/u. Sign convention: distances measured from pole; direction of incident light is positive.","Mirror formula 1/v + 1/u = 1/f. Magnification m = h′/h = −v/u. Sign convention: pole se doori, incident light ki direction positive."],
+["Uses: concave (shaving, headlights, torches, dentists), convex (rear-view mirror, wide field of view).","Uses: concave (shaving, headlight, torch, dentist), convex (rear-view mirror, wide view)."],
+["Refraction: bending of light. Snell’s law sin i / sin r = n (constant). n = c/v. Denser medium: light slows, bends towards normal.","Refraction: light ka mudna. Snell’s law sin i / sin r = n. n = c/v. Denser medium me light dheemi, normal ki taraf mudti hai."],
+["Lens formula 1/v − 1/u = 1/f. m = v/u. Power P = 1/f (metres), unit dioptre. Convex lens +ve power, concave lens −ve. Lens combination: P = P₁ + P₂.","Lens formula 1/v − 1/u = 1/f. m = v/u. Power P = 1/f (metre me), unit dioptre. Convex +ve, concave −ve. Combination: P = P₁ + P₂."]]],
+["Human Eye & Colourful World","Human Eye aur Colourful World","#0ea5e9",[
+["Parts: cornea (most refraction), iris, pupil, lens, ciliary muscles, retina (rods: dim light, cones: colour), optic nerve. Image on retina is real, inverted.","Parts: cornea, iris, pupil, lens, ciliary muscles, retina (rods: dim light, cones: colour), optic nerve. Retina par image real aur ulti."],
+["Accommodation: lens changes focal length. Near point 25 cm, far point infinity. Persistence of vision ~1/16 s.","Accommodation: lens ki focal length badalti hai. Near point 25 cm, far point infinity. Persistence of vision ~1/16 s."],
+["Myopia (near-sighted): image before retina, corrected by concave lens. Hypermetropia (far-sighted): image behind retina, corrected by convex lens. Presbyopia: old age, bifocal lens. Cataract: surgery.","Myopia: image retina ke aage, concave lens. Hypermetropia: image retina ke peeche, convex lens. Presbyopia: budhape me, bifocal lens. Cataract: operation."],
+["Prism dispersion: VIBGYOR (red bends least, violet most). Newton used 2 prisms. Rainbow: dispersion + refraction + total internal reflection in water drops (sun behind observer).","Prism se dispersion: VIBGYOR (red sabse kam, violet sabse zyada mudta hai). Rainbow: pani ki boondon me dispersion, refraction aur total internal reflection."],
+["Atmospheric refraction: twinkling of stars, advance sunrise and delayed sunset (~2 min). Planets don’t twinkle (nearer, extended source).","Atmospheric refraction: taaron ka tim-timana, sunrise ~2 min pehle, sunset der se. Planets nahi tim-timate."],
+["Scattering/Tyndall effect: blue sky (short wavelengths scatter more), red sun at sunrise/sunset, danger signals are red (scatter least).","Scattering/Tyndall effect: aasman neela (chhoti wavelength zyada scatter), sunrise/sunset laal, danger signal red (kam scatter)."]]],
+["Electricity","Electricity (Bijli)","#f59e0b",[
+["Current I = Q/t (ampere). Charge of electron 1.6×10⁻¹⁹ C. Potential difference V = W/Q (volt). Conventional current flows +ve to −ve; ammeter in series, voltmeter in parallel.","Current I = Q/t (ampere). Electron ka charge 1.6×10⁻¹⁹ C. Potential difference V = W/Q (volt). Current + se − ki taraf; ammeter series me, voltmeter parallel me."],
+["Ohm’s law: V = IR at constant temperature. Resistance depends on length, area, material, temperature: R = ρl/A. Unit ohm; resistivity ρ (Ω m). Alloys have higher resistivity (used in heaters).","Ohm’s law: V = IR (constant temperature). R = ρl/A; length, area, material, temperature par depend. Alloys ki resistivity zyada (heater me use)."],
+["Series: R = R₁+R₂+R₃, same current. Parallel: 1/R = 1/R₁+1/R₂+1/R₃, same voltage, less total resistance. Homes use parallel.","Series: R = R₁+R₂+R₃, current same. Parallel: 1/R = 1/R₁+1/R₂+1/R₃, voltage same, total resistance kam. Ghar me parallel."],
+["Heating effect: H = I²Rt (Joule’s law). Used in heater, iron, bulb (tungsten filament), fuse.","Heating effect: H = I²Rt (Joule’s law). Heater, iron, bulb (tungsten), fuse me use."],
+["Power P = VI = I²R = V²/R (watt). Energy = P×t; 1 kWh = 3.6×10⁶ J (1 unit).","Power P = VI = I²R = V²/R (watt). Energy = P×t; 1 kWh = 3.6×10⁶ J (1 unit)."]]],
+["Magnetic Effects of Current","Current ke Magnetic Effects","#6366f1",[
+["Oersted: current in a wire deflects a compass. Field lines: from N to S outside the magnet, closed loops, never cross, closer = stronger.","Oersted: wire ka current compass ko hilata hai. Field lines N se S (bahar), closed loops, kabhi cross nahi, paas = strong."],
+["Right-hand thumb rule: thumb = current direction, curled fingers = field direction. Field strength rises with current and near wire. Solenoid acts like a bar magnet; soft iron core makes an electromagnet.","Right-hand thumb rule: angutha = current, ungliyan = field. Current badhane par field badhti hai. Solenoid bar magnet jaisa; soft iron core se electromagnet."],
+["Force on a conductor: maximum when current is perpendicular to field. Fleming’s left-hand rule: forefinger = field, middle = current, thumb = force. Basis of electric motor (split-ring commutator).","Force maximum jab current field ke perpendicular. Fleming left-hand rule: forefinger = field, middle = current, thumb = force. Motor ka basis (split-ring commutator)."],
+["Electromagnetic induction: changing magnetic field induces current. Fleming’s right-hand rule gives direction. Generator converts mechanical → electrical energy. AC reverses every ½ cycle (India: 50 Hz); DC is one direction.","Electromagnetic induction: badalti magnetic field se current. Fleming right-hand rule se direction. Generator: mechanical → electrical. AC direction badalta hai (India: 50 Hz); DC ek hi direction."],
+["Domestic circuits: live (red), neutral (black), earth (green). Earth wire prevents shocks. Fuse melts on overloading or short circuit. Voltage 220 V, 5 A and 15 A circuits.","Ghar ki wiring: live (red), neutral (black), earth (green). Earth wire shock se bachata hai. Fuse overloading/short circuit par pighal jaata hai. 220 V, 5 A aur 15 A circuits."]]],
+["Our Environment","Hamara Environment","#16a34a",[
+["Ecosystem = biotic (producers, consumers, decomposers) + abiotic components. Producers (green plants) make food. Decomposers recycle nutrients.","Ecosystem = biotic (producer, consumer, decomposer) + abiotic. Producer (hare paudhe) khana banate hain. Decomposers nutrients recycle karte hain."],
+["Food chain: grass → grasshopper → frog → snake → eagle. Many food chains make a food web. Each step is a trophic level.","Food chain: ghas → tidda → mendhak → saanp → eagle. Kai chains = food web. Har step ek trophic level."],
+["10% law: only ~10% energy passes to the next level; so food chains are short (3–4 levels). Energy flow is unidirectional.","10% law: sirf ~10% energy agle level tak jaati hai; isliye chain chhoti (3–4 level). Energy flow ek direction me."],
+["Biodegradable (paper, food) vs non-biodegradable (plastic, DDT). Biological magnification: harmful chemicals increase in concentration up the food chain (humans highest).","Biodegradable (kagaz, khana) vs non-biodegradable (plastic, DDT). Biological magnification: zehar upar ke levels me zyada jama hota hai (insaan me sabse zyada)."],
+["Ozone (O₃) layer shields from UV; depleted by CFCs (refrigerators, aerosols). UNEP reduced CFC use in 1987. Ozone hole over Antarctica.","Ozone (O₃) layer UV se bachati hai; CFC (fridge, aerosol) se kam hoti hai. 1987 me UNEP ne CFC ghataya. Ozone hole Antarctica par."],
+["Manage waste: reduce, reuse, recycle; use dustbins, composting, avoid plastic.","Waste management: reduce, reuse, recycle; dustbin, composting, plastic se bacho."]]]];
+var L=0,I=0,R=document.documentElement;
+var tabs=document.getElementById("tabs"),m=document.getElementById("m");
+function show(){
+tabs.innerHTML="";
+C.forEach(function(c,i){var b=document.createElement("button");b.className="tab"+(i==I?" on":"");b.textContent=(i+1)+". "+c[L];b.onclick=function(){I=i;show();window.scrollTo({top:0,behavior:"smooth"})};tabs.appendChild(b)});
+var c=C[I],h="<div class='ch'><h2>Chapter "+(I+1)+": "+c[L]+"</h2>";
+c[3].forEach(function(p,j){h+="<p class='pt'><i>"+(j+1)+"</i><span>"+p[L]+"</span></p>"});
+h+="</div><div class='nv'>"+(I>0?"<button id='pv'>← Prev</button>":"<span></span>")+(I<12?"<button id='nx'>Next →</button>":"")+"</div>";
+m.innerHTML=h;
+var pv=document.getElementById("pv"),nx=document.getElementById("nx");
+if(pv)pv.onclick=function(){I--;show();window.scrollTo(0,0)};
+if(nx)nx.onclick=function(){I++;show();window.scrollTo(0,0)};
+}
+document.getElementById("lg").onclick=function(){L=1-L;this.textContent=L?"🌐 English":"🌐 Hinglish";R.lang=L?"hi-Latn":"en";show()};
+document.getElementById("th").onclick=function(){var d=R.getAttribute("data-theme")=="dark";R.setAttribute("data-theme",d?"light":"dark");this.textContent=d?"🌙 Night Mode":"☀️ Day Mode"};
+show();
+</script>
+</body>
+</html>
