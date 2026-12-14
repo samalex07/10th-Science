@@ -34,14 +34,115 @@ footer{text-align:center;padding:28px;color:var(--mut);font-weight:600}
 button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
 @media(max-width:600px){header{border-radius:0 0 28px 28px}.tabs{padding-left:14px;padding-right:14px}.tab{font-size:.8rem;padding:8px 12px}main{padding-left:12px;padding-right:12px}.ch,.detail{border-radius:20px}.nv button{padding:9px 15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Chess styles */
+.chess-overlay{position:fixed;inset:0;background:rgba(16,14,28,.85);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.chess-overlay.show{display:flex}
+.chess-modal{background:var(--card);border-radius:24px;box-shadow:var(--sh);border:1px solid var(--bd);max-width:520px;width:100%;padding:24px;max-height:95vh;overflow:auto}
+.chess-modal h2{margin:0 0 8px;font-size:1.4rem;text-align:center}
+.chess-modal p.sub{text-align:center;color:var(--mut);margin:0 0 16px;font-size:.9rem}
+.name-form{display:flex;flex-direction:column;gap:12px}
+.name-form input{padding:12px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:1rem}
+.name-form button{padding:12px;border-radius:12px;background:linear-gradient(135deg,#7044df,#d54f9e);color:#fff;font-weight:700}
+.chess-game{display:none}
+.player-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px;min-height:2.2em}
+.side-label{font-weight:700;font-size:.95rem;color:var(--tx);white-space:nowrap}
+.side-label.active{color:#7044df}
+:root[data-theme="dark"] .side-label.active{color:#b4a1ff}
+.turn-hint{font-size:.8rem;font-weight:650;color:var(--mut);margin-left:8px}
+.turn-hint.on{color:#7044df}
+:root[data-theme="dark"] .turn-hint.on{color:#b4a1ff}
+.captured{display:flex;flex-wrap:wrap;gap:2px;align-items:center;justify-content:flex-end;min-height:1.6em;flex:1;font-size:1.15rem;line-height:1;opacity:.9}
+.board-wrap{display:flex;justify-content:center;margin:8px 0}
+.board{
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  grid-template-rows:repeat(8,minmax(0,1fr));
+  width:min(88vw,400px);
+  height:min(88vw,400px);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+  border:3px solid #5b3eb0;
+  flex-shrink:0;
+}
+.sq{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  font-size:clamp(1.35rem,5.2vw,2.15rem);
+  line-height:1;
+  cursor:pointer;
+  user-select:none;
+  position:relative;
+  transition:background .15s;
+  overflow:hidden;
+}
+.sq.light{background:#f0d9b5}
+.sq.dark{background:#b58863}
+.sq.highlight{box-shadow:inset 0 0 0 3px #f59e0b}
+.sq.legal::after{content:"";width:26%;height:26%;border-radius:50%;background:rgba(80,54,160,.45);position:absolute;pointer-events:none}
+.sq.legal.capture::after{width:68%;height:68%;background:transparent;border:3px solid rgba(220,38,38,.6);border-radius:50%}
+.sq.last{box-shadow:inset 0 0 0 3px rgba(34,197,94,.7)}
+.sq.check{background:#ef4444!important}
+.status{text-align:center;font-weight:650;margin:6px 0 4px;min-height:1.3em;font-size:.95rem}
+.chess-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chess-actions button{padding:9px 16px;border-radius:12px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);font-weight:650}
+.chess-actions button:hover{transform:translateY(-1px)}
+.chess-actions .danger{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+:root[data-theme="dark"] .chess-actions .danger{background:#450a0a;color:#fca5a5;border-color:#7f1d1d}
+.thinking{opacity:.7;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:1}}
+.close-x{position:absolute;top:12px;right:16px;font-size:1.4rem;background:none;color:var(--mut);padding:4px 8px}
 </style>
 </head>
 <body>
 <header><h1>🔬 10th Science Notes</h1><p id="sub">All 13 chapters · quick revision · exam-ready</p></header>
-<div class="bar"><button class="tg" id="lg">🌐 Hinglish</button><button class="tg" id="th">🌙 Night Mode</button></div>
+<div class="bar">
+  <button class="tg" id="lg">🌐 Hinglish</button>
+  <button class="tg" id="th">🌙 Night Mode</button>
+  <button class="tg" id="chessBtn">♟️ Chess with Abhi</button>
+</div>
 <div class="tabs" id="tabs"></div>
 <main id="m"></main>
 <footer>Made by Abhi 💜</footer>
+
+<!-- Chess Overlay -->
+<div class="chess-overlay" id="chessOverlay">
+  <div class="chess-modal" style="position:relative">
+    <button class="close-x" id="closeChess">✕</button>
+    <div id="nameScreen">
+      <h2>♟️ Chess with Abhi</h2>
+      <p class="sub">Abhi is a strong player. Challenge accepted?</p>
+      <div class="name-form">
+        <input type="text" id="playerName" placeholder="Type your name...!" maxlength="20" autocomplete="off">
+        <button id="startChess">Start Game 🚀</button>
+      </div>
+    </div>
+    <div class="chess-game" id="gameScreen">
+      <div class="player-row">
+        <div><span class="side-label" id="pBlack">Abhi</span><span class="turn-hint" id="hintBlack"></span></div>
+        <div class="captured" id="capAbhi" title="Pieces Abhi captured"></div>
+      </div>
+      <div class="status" id="chessStatus"></div>
+      <div class="board-wrap"><div class="board" id="board"></div></div>
+      <div class="player-row">
+        <div><span class="side-label" id="pWhite">Player</span><span class="turn-hint" id="hintWhite"></span></div>
+        <div class="captured" id="capUser" title="Pieces you captured"></div>
+      </div>
+      <div class="chess-actions">
+        <button id="resignBtn" class="danger">Resign</button>
+        <button id="newGameBtn">New Game</button>
+        <button id="closeGameBtn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 var C=[
 ["Chemical Reactions & Equations","Chemical Reactions aur Equations","#ef4444",[
@@ -191,36 +292,6 @@ var E=[
 ]
 ];
 var D=[
-["Balancing and reaction patterns","Equation balance aur reaction patterns","Balance an equation by counting each element on both sides, then changing coefficients in front of formulas—never the small numbers inside a formula. Recheck every atom at the end. The pattern also helps identify the reaction: two or more reactants making one product is combination; one reactant splitting into simpler substances is decomposition.","Equation balance karne ke liye dono taraf har element ke atoms gino aur formula ke aage coefficients badlo—formula ke andar ke chhote numbers kabhi nahi. Aakhir me har atom dobara check karo. Pattern se reaction pehchano: kai reactants se ek product bane to combination; ek reactant tootkar simple substances de to decomposition."],
-["Understanding acids, bases and pH","Acid, base aur pH ko samjhein","Indicators help identify acidic or basic solutions, while pH tells how acidic or basic a solution is. The pH scale is logarithmic: a change of one unit means a tenfold change in hydrogen-ion concentration. Diluting concentrated acid releases heat, so carefully add acid to water while stirring—not water to acid.","Indicators acidic ya basic solution pehchanne me madad karte hain, jabki pH batata hai solution kitna acidic ya basic hai. pH scale logarithmic hai: ek unit ka farq hydrogen-ion concentration me das guna farq hota hai. Concentrated acid dilute karne par heat nikalti hai, isliye acid ko dheere-dheere pani me daalo aur hilao—pani ko acid me nahi."],
-["Metal properties and their uses","Metals ke properties aur uses","A metal’s properties connect to its uses: copper conducts electricity well, aluminium is lightweight, and iron is strong but can rust. Alloys combine elements to improve useful properties. Extraction depends on reactivity: highly reactive metals need electrolysis, while less reactive metals can often be obtained by heating ores or reducing them with carbon.","Metal ke properties uske uses se jude hain: copper bijli ka achha conductor hai, aluminium halka hai aur iron mazboot hai par zang kha sakta hai. Alloy me elements mila kar properties behtar ki jaati hain. Extraction reactivity par depend karti hai: bahut reactive metals electrolysis se, kam reactive metals aksar ore ko heat ya carbon se reduce karke milte hain."],
-["How carbon structure affects compounds","Carbon ki structure compounds ko kaise badalti hai","Carbon forms stable chains because each atom can make four covalent bonds. Different arrangements of carbon atoms and different functional groups create compounds with different properties. Members of a homologous series differ by CH₂ and share similar chemical properties, while physical properties change gradually as molecules get larger.","Carbon stable chains banata hai kyunki har atom chaar covalent bonds bana sakta hai. Carbon atoms ki alag arrangement aur functional groups se alag properties wale compounds bante hain. Homologous series ke members CH₂ se alag hote hain aur chemical properties milte-julte hote hain; molecules bade hone par physical properties dheere badalti hain."],
-["How body systems work together","Body ke systems milkar kaise kaam karte hain","Digestion breaks food into nutrients that enter the blood. The circulatory system carries nutrients and oxygen to cells; respiration releases energy from food, and blood carries carbon dioxide to the lungs. Kidneys filter wastes from blood. These systems work together to supply cells, release usable energy and remove unwanted substances.","Digestion food ko nutrients me todta hai jo blood me jaate hain. Circulatory system nutrients aur oxygen cells tak le jaata hai; respiration food se energy release karta hai aur blood carbon dioxide lungs tak le jaata hai. Kidneys blood se waste filter karte hain. Ye systems milkar cells ko supply dete, energy nikalte aur waste hatate hain."],
-["Nervous and hormonal coordination","Nervous system aur hormones ka coordination","Receptors detect changes and send information to coordinating centres. Nervous responses are fast and useful for immediate actions, such as moving away from heat. Hormones travel in blood and often regulate slower, longer-lasting processes like growth. Feedback helps keep hormone levels within a suitable range.","Receptors badlav pehchankar information coordinating centres tak bhejte hain. Nervous responses tez hote hain aur turant action me kaam aate hain, jaise garmi se haath hatana. Hormones blood se travel karke growth jaise dheere aur lambe processes regulate karte hain. Feedback hormone levels ko sahi range me rakhta hai."],
-["Reproduction, continuity and variation","Reproduction, continuity aur variation","Asexual reproduction can quickly produce many similar offspring. Sexual reproduction combines genetic information from two parents and usually creates more variation. In flowering plants, pollination brings pollen to the stigma before fertilisation. In humans, the uterus supports embryo development, and contraception can prevent pregnancy in different ways.","Asexual reproduction se jaldi bahut milte-julte offspring ban sakte hain. Sexual reproduction do parents ki genetic information milakar aam taur par zyada variation laata hai. Flowering plants me pollination pollen ko stigma tak pahunchata hai, phir fertilisation hota hai. Humans me uterus embryo ke vikas ko support karta hai aur contraception pregnancy rok sakta hai."],
-["From genes to inherited traits","Genes se inherited traits tak","A gene is a section of DNA that carries information, often used to make a protein. Different forms of a gene are called alleles. An offspring commonly receives one allele from each parent; their combination affects the trait expressed. Mendel’s ratios model simple inheritance, though many real traits are influenced by several genes and the environment.","Gene DNA ka ek hissa hai jisme information hoti hai, jo aksar protein banane me use hoti hai. Gene ke alag forms alleles kehlate hain. Offspring ko aam taur par har parent se ek allele milta hai; unka combination trait par asar karta hai. Mendel ke ratios simple inheritance samjhate hain, par kai traits par multiple genes aur environment ka asar hota hai."],
-["Ray diagrams and image formation","Ray diagram aur image formation","Ray diagrams help predict an image’s position, size and nature. For mirrors and lenses, use the correct sign convention when putting distances into the formula. A diagram is also a useful check: compare whether the calculated image is real or virtual, upright or inverted, and enlarged or diminished with the ray paths.","Ray diagram image ki position, size aur nature ka andaaza deta hai. Mirror aur lens formulas me distance rakhte waqt sahi sign convention use karo. Diagram se calculation check bhi hoti hai: dekho image real ya virtual, seedhi ya ulti, badi ya chhoti dikh rahi hai aur rays se match karti hai."],
-["How the eye focuses light","Aankh light ko focus kaise karti hai","The cornea and eye lens focus incoming light on the retina. Ciliary muscles change lens curvature: a thicker lens has more power for nearby objects, while a thinner lens focuses distant objects. If the eye does not focus an image on the retina, a corrective lens changes the incoming rays so the image forms clearly.","Cornea aur eye lens aati hui light ko retina par focus karte hain. Ciliary muscles lens ka curve badalti hain: mota lens paas ki cheez ke liye zyada power deta hai, patla lens door ki cheez ke liye. Agar image retina par focus na ho, corrective lens rays ko badalkar image saaf banata hai."],
-["Understanding electric circuits","Electric circuit ko samajhna","A circuit works only when there is a complete conducting path. Potential difference provides energy to charges, current describes their flow, and resistance opposes it. In series, adding resistors increases total resistance; parallel branches provide more paths and reduce equivalent resistance. Power describes how quickly energy is transferred; energy use also depends on time.","Circuit tabhi chalta hai jab conducting path poora ho. Potential difference charges ko energy deta hai, current unka flow batata hai aur resistance iska virodh karta hai. Series me resistors jodne se total resistance badhta hai; parallel branches raaste badhakar equivalent resistance kam karti hain. Power energy transfer ki rate hai; energy use samay par bhi depend karta hai."],
-["Electricity and magnetism in devices","Devices me electricity aur magnetism","Current creates a magnetic field. A current-carrying wire in a magnetic field can experience a force; a motor uses this to create motion. Conversely, changing the magnetic field through a coil induces current, the principle used by a generator. Direction rules help identify field, force or induced current, while energy conversion explains each device’s function.","Current magnetic field banata hai. Magnetic field me current-carrying wire par force lag sakti hai; motor isse motion banata hai. Iske ulat, coil ke through magnetic field badalne par current induce hota hai—generator isi principle par chalta hai. Direction rules field, force ya induced current batate hain; energy conversion device ka kaam samjhata hai."],
-["Energy flow and nutrient recycling","Energy flow aur nutrients ka recycling","Energy usually enters ecosystems as sunlight, is stored by producers and passes to consumers. At each transfer, much energy is used or lost as heat, so less reaches higher trophic levels. Decomposers return nutrients from dead organisms and waste to the environment. Persistent pollutants can build up along food chains, making pollution prevention important for ecosystems and people.","Energy aam taur par sunlight ke roop me ecosystem me aati hai, producers ise store karte hain aur consumers tak pahunchti hai. Har transfer par kaafi energy use ya heat ke roop me lose hoti hai, isliye upar ke trophic levels tak kam pahunchti hai. Decomposers dead organisms aur waste ke nutrients environment me lautate hain. Persistent pollutants food chain me jama ho sakte hain, isliye pollution rokna zaroori hai."]
-];
-var D=[
-["Balancing reactions","Reaction balance karna","Count each element on both sides, then change coefficients in front of formulas—never the small numbers inside a chemical formula. Recheck every atom at the end. Reaction patterns are clues too: several reactants forming one product is combination; one reactant splitting into simpler substances is decomposition.","Har element ke atoms dono taraf gino, phir formula ke aage coefficients badlo—chemical formula ke andar ke chhote numbers kabhi nahi. Aakhir me har atom dobara check karo. Reaction pattern bhi clue hai: kai reactants se ek product bane to combination; ek reactant tootkar simple substances de to decomposition."],
-["Acids, bases and pH","Acid, base aur pH","Indicators help identify acidic or basic solutions; pH tells how acidic or basic they are. The pH scale is logarithmic, so a change of one unit means a tenfold change in hydrogen-ion concentration. Diluting acid releases heat: carefully add acid to water while stirring, not water to acid.","Indicators acidic ya basic solution pehchante hain; pH batata hai ki woh kitna acidic ya basic hai. pH scale logarithmic hai, isliye ek unit ka farq hydrogen-ion concentration me das guna badlav hota hai. Acid dilute karte waqt heat nikalti hai: acid ko dheere-dheere pani me daalo aur hilao, pani ko acid me nahi."],
-["Metal properties and uses","Metals ke properties aur uses","Properties connect to uses: copper conducts electricity well, aluminium is lightweight, and iron is strong but can rust. Alloys combine elements to improve useful properties. Extraction depends on reactivity: highly reactive metals need electrolysis, while less reactive metals can often be obtained by heating ores or reducing them with carbon.","Properties uses se jude hain: copper bijli ka achha conductor hai, aluminium halka hai aur iron mazboot hai par zang kha sakta hai. Alloys me elements milakar properties behtar hoti hain. Extraction reactivity par depend karti hai: bahut reactive metals electrolysis se, kam reactive metals aksar ore ko heat ya carbon se reduce karke milte hain."],
-["Carbon structures and compounds","Carbon structure aur compounds","Carbon forms stable chains because each atom can make four covalent bonds. Different carbon arrangements and functional groups create compounds with different properties. Members of a homologous series differ by CH₂ and have similar chemical properties, while physical properties change gradually as molecules grow larger.","Carbon stable chains banata hai kyunki har atom chaar covalent bonds bana sakta hai. Alag carbon arrangements aur functional groups se alag properties ke compounds bante hain. Homologous series ke members CH₂ se alag hote hain aur chemical properties milte-julte; molecule bada hone par physical properties dheere badalti hain."],
-["How body systems work together","Body ke systems kaise saath kaam karte hain","Digestion breaks food into nutrients that enter the blood. Circulation carries nutrients and oxygen to cells; respiration releases energy from food, and blood carries carbon dioxide to the lungs. Kidneys filter wastes. These systems work together to supply cells, release usable energy and remove unwanted substances.","Digestion food ko nutrients me todta hai jo blood me jaate hain. Circulation nutrients aur oxygen cells tak le jaata hai; respiration food se energy nikalta hai aur blood carbon dioxide lungs tak laata hai. Kidneys waste filter karte hain. Ye systems milkar cells ko supply, energy aur waste removal dete hain."],
-["Nervous and hormonal coordination","Nervous system aur hormones","Receptors detect changes and send information to coordinating centres. Nervous responses are fast, useful for immediate actions like moving away from heat. Hormones travel in blood and often regulate slower, longer-lasting processes such as growth. Feedback helps keep hormone levels within a suitable range.","Receptors badlav pehchankar information coordinating centres tak bhejte hain. Nervous responses tez hote hain, jaise garmi se haath hata lena. Hormones blood se travel karke growth jaise dheere, lambe processes regulate karte hain. Feedback hormone levels ko sahi range me rakhta hai."],
-["Reproduction and variation","Reproduction aur variation","Asexual reproduction can quickly produce many similar offspring. Sexual reproduction combines genetic information from two parents and usually creates more variation. In flowering plants, pollination brings pollen to the stigma before fertilisation. In humans, the uterus supports embryo development, and contraception can prevent pregnancy in different ways.","Asexual reproduction se jaldi milte-julte offspring bante hain. Sexual reproduction do parents ki genetic information milakar zyada variation laata hai. Flowering plants me pollination pollen ko stigma tak pahunchata hai, phir fertilisation hota hai. Humans me uterus embryo ko support karta hai aur contraception pregnancy rok sakta hai."],
-["Genes and inherited traits","Genes aur virasati traits","A gene is a section of DNA carrying information, often used to make a protein. Different forms of a gene are alleles. An offspring commonly receives one allele from each parent; their combination affects the trait expressed. Mendel’s ratios model simple inheritance, though many real traits are influenced by several genes and the environment.","Gene DNA ka hissa hai jisme information hoti hai, jo aksar protein banane me use hoti hai. Gene ke alag forms alleles hain. Offspring ko aam taur par har parent se ek allele milta hai; inka combination trait par asar karta hai. Mendel ke ratios simple inheritance samjhate hain, lekin kai traits par multiple genes aur environment asar karte hain."],
-["Ray diagrams and image formation","Ray diagrams aur image formation","Ray diagrams predict an image’s position, size and nature. Use the correct sign convention when putting distances into mirror or lens formulas. A diagram is also a useful check: compare whether the calculated image is real or virtual, upright or inverted, and enlarged or diminished with the ray paths.","Ray diagrams image ki position, size aur nature ka andaaza dete hain. Mirror ya lens formula me distance rakhte waqt sahi sign convention use karo. Diagram se calculation check karo: image real ya virtual, seedhi ya ulti, badi ya chhoti dikh rahi hai aur rays se match karti hai."],
-["How the eye focuses","Aankh focus kaise karti hai","The cornea and eye lens focus incoming light on the retina. Ciliary muscles change lens curvature: a thicker lens has more power for nearby objects, while a thinner lens focuses distant objects. A corrective lens changes incoming rays when the eye cannot focus an image on the retina.","Cornea aur eye lens light ko retina par focus karte hain. Ciliary muscles lens ka curve badalti hain: mota lens paas ki cheez ke liye zyada power deta hai, patla lens door ki cheez ke liye. Corrective lens rays badalkar image ko retina par focus karne me madad karta hai."],
-["Understanding electric circuits","Electric circuits samajhna","A circuit works only when its conducting path is complete. Potential difference provides energy to charges, current describes their flow, and resistance opposes it. In series, adding resistors increases total resistance; parallel branches provide more paths and reduce equivalent resistance. Power describes how quickly energy transfers; energy use also depends on time.","Circuit tabhi chalta hai jab conducting path poora ho. Potential difference charges ko energy deta hai, current flow batata hai aur resistance virodh karta hai. Series me resistors jodne se total resistance badhta hai; parallel branches raaste badhakar equivalent resistance kam karti hain. Power energy transfer ki rate hai; energy use samay par bhi depend karta hai."],
-["Electricity and magnetism in devices","Devices me electricity aur magnetism","Current creates a magnetic field. A current-carrying wire in a magnetic field can experience a force; a motor uses this to create motion. Conversely, changing the field through a coil induces current—the principle behind a generator. Direction rules identify field, force or induced current, while energy conversion explains each device’s function.","Current magnetic field banata hai. Magnetic field me current-carrying wire par force lagti hai; motor isse motion banata hai. Coil ke through field badalne par current induce hota hai—generator isi principle par hai. Direction rules field, force ya induced current batate hain, aur energy conversion device ka kaam samjhata hai."],
-["Energy flow and nutrient recycling","Energy flow aur nutrient recycling","Energy enters ecosystems mainly as sunlight, is stored by producers and passes to consumers. At each transfer much energy is used or lost as heat, so less reaches higher trophic levels. Decomposers return nutrients from dead organisms and waste to the environment. Persistent pollutants can build up along food chains, so preventing pollution protects ecosystems and people.","Energy ecosystem me mainly sunlight se aati hai, producers use store karte hain aur consumers tak pahunchti hai. Har transfer par kaafi energy use ya heat ke roop me lose hoti hai, isliye upar kam pahunchti hai. Decomposers dead organisms aur waste ke nutrients environment me lautate hain. Pollutants food chain me jama ho sakte hain, isliye pollution rokna zaroori hai."]
-];
-var D=[
 ["Balancing reactions","Reaction balance karna","Count every atom on both sides, then change coefficients in front of formulas—never the small numbers inside a chemical formula. Recheck all atoms at the end. A reaction pattern is a clue: several reactants forming one product is combination; one reactant splitting into simpler substances is decomposition.","Dono taraf har element ke atoms gino, phir formula ke aage coefficients badlo—formula ke andar ke chhote numbers nahi. Aakhir me atoms dobara check karo. Pattern bhi clue hai: kai reactants se ek product bane to combination; ek reactant tootkar simple substances de to decomposition."],
 ["Acids, bases and pH","Acid, base aur pH","Indicators identify acidic or basic solutions; pH shows how acidic or basic they are. The pH scale is logarithmic, so one unit means a tenfold change in hydrogen-ion concentration. Diluting acid releases heat: carefully add acid to water while stirring, not water to acid.","Indicators acidic ya basic solution pehchante hain; pH batata hai woh kitna acidic ya basic hai. pH scale logarithmic hai, isliye ek unit ka farq hydrogen-ion concentration me das guna badlav hai. Acid dilute karne par heat nikalti hai: acid ko pani me daalo, pani ko acid me nahi."],
 ["Metal properties and uses","Metals ke properties aur uses","Properties connect to uses: copper conducts electricity well, aluminium is lightweight, and iron is strong but can rust. Alloys combine elements to improve useful properties. Extraction depends on reactivity: highly reactive metals need electrolysis, while less reactive metals can often be obtained by heating ores or reducing them with carbon.","Properties uses se jude hain: copper bijli ka achha conductor hai, aluminium halka hai aur iron mazboot hai par zang kha sakta hai. Alloys me elements milakar properties behtar hoti hain. Bahut reactive metals electrolysis se, kam reactive metals ore ko heat ya carbon se reduce karke milte hain."],
@@ -245,7 +316,6 @@ c[3].forEach(function(p,j){h+="<p class='pt'><i style='background:"+c[2]+"'>"+(j
 h+="</div><section class='detail'><h3>📘 "+(L?"Concepts ko aur samjhein":"Concepts in Detail")+"</h3>";
 E[I].forEach(function(p,j){h+="<p class='dt'><strong>"+(L?p[1]:"Extra explanation "+(j+1))+"</strong>"+p[L]+"</p>"});
 var d=D[I];h+="<p class='dt'><strong>"+d[L]+"</strong>"+d[L+2]+"</p>";
-var d=D[I];h+="<p class='dt'><strong>"+d[L]+"</strong>"+d[L+2]+"</p>";
 h+="</section><div class='nv'>"+(I>0?"<button id='pv'>← Prev</button>":"<span></span>")+(I<12?"<button id='nx'>Next →</button>":"")+"</div>";
 m.innerHTML=h;
 var pv=document.getElementById("pv"),nx=document.getElementById("nx");
@@ -255,6 +325,419 @@ if(nx)nx.onclick=function(){I++;show();window.scrollTo(0,0)};
 document.getElementById("lg").onclick=function(){L=1-L;this.textContent=L?"🌐 English":"🌐 Hinglish";R.lang=L?"hi-Latn":"en";show()};
 document.getElementById("th").onclick=function(){var d=R.getAttribute("data-theme")=="dark";R.setAttribute("data-theme",d?"light":"dark");this.textContent=d?"🌙 Night Mode":"☀️ Day Mode"};
 show();
+
+/* ==================== CHESS ENGINE ==================== */
+(function(){
+  const PIECES = {
+    K:'♔', Q:'♕', R:'♖', B:'♗', N:'♘', P:'♙',
+    k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟'
+  };
+  const VALUES = {p:100,n:320,b:330,r:500,q:900,k:20000};
+  const PST = { // simplified piece-square tables (for white, flip for black)
+    p:[0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+    n:[-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+    b:[-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+    r:[0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+    q:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+    k:[-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+  };
+
+  let board = [], turn = 'w', selected = null, legalMoves = [], lastMove = null;
+  let gameOver = false, playerName = 'Player';
+  let aiThinking = false;
+  let capturedByAbhi = []; // user's pieces Abhi took
+  let capturedByUser = []; // Abhi's pieces user took
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('chessStatus');
+  const pWhite = document.getElementById('pWhite');
+  const pBlack = document.getElementById('pBlack');
+  const hintWhite = document.getElementById('hintWhite');
+  const hintBlack = document.getElementById('hintBlack');
+  const capAbhiEl = document.getElementById('capAbhi');
+  const capUserEl = document.getElementById('capUser');
+
+  function initBoard() {
+    board = [
+      ['r','n','b','q','k','b','n','r'],
+      ['p','p','p','p','p','p','p','p'],
+      ['.','.','.','.','.','.','.','.'],
+      ['.','.','.','.','.','.','.','.'],
+      ['.','.','.','.','.','.','.','.'],
+      ['.','.','.','.','.','.','.','.'],
+      ['P','P','P','P','P','P','P','P'],
+      ['R','N','B','Q','K','B','N','R']
+    ];
+    turn = 'w'; selected = null; legalMoves = []; lastMove = null;
+    gameOver = false; aiThinking = false;
+    capturedByAbhi = []; capturedByUser = [];
+    updateCapturedUI();
+    updateTurnHints();
+  }
+
+  function updateCapturedUI(){
+    capAbhiEl.textContent = capturedByAbhi.map(p => PIECES[p] || p).join('');
+    capUserEl.textContent = capturedByUser.map(p => PIECES[p] || p).join('');
+  }
+
+  function updateTurnHints(){
+    if(gameOver){
+      hintWhite.textContent = '';
+      hintBlack.textContent = '';
+      hintWhite.classList.remove('on');
+      hintBlack.classList.remove('on');
+      return;
+    }
+    if(aiThinking || turn==='b'){
+      hintBlack.textContent = '· thinking...';
+      hintBlack.classList.add('on','thinking');
+      hintWhite.textContent = '';
+      hintWhite.classList.remove('on');
+    } else {
+      hintWhite.textContent = isInCheck('w') ? '· Check! Your turn' : '· Your turn';
+      hintWhite.classList.add('on');
+      hintBlack.textContent = '';
+      hintBlack.classList.remove('on','thinking');
+    }
+  }
+
+  function isWhite(p){ return p && p === p.toUpperCase() && p !== '.'; }
+  function isBlack(p){ return p && p === p.toLowerCase() && p !== '.'; }
+  function isOwn(p, color){ return color==='w' ? isWhite(p) : isBlack(p); }
+  function isEnemy(p, color){ return color==='w' ? isBlack(p) : isWhite(p); }
+
+  function inBounds(r,c){ return r>=0 && r<8 && c>=0 && c<8; }
+
+  function getMoves(r, c, forCheck) {
+    const p = board[r][c];
+    if(p==='.') return [];
+    const color = isWhite(p) ? 'w' : 'b';
+    const moves = [];
+    const add = (nr,nc) => {
+      if(!inBounds(nr,nc)) return false;
+      const t = board[nr][nc];
+      if(t==='.'){ moves.push([nr,nc]); return true; }
+      if(isEnemy(t,color)){ moves.push([nr,nc]); return false; }
+      return false;
+    };
+    const type = p.toLowerCase();
+    if(type==='p'){
+      const dir = color==='w' ? -1 : 1;
+      const start = color==='w' ? 6 : 1;
+      if(inBounds(r+dir,c) && board[r+dir][c]==='.'){
+        moves.push([r+dir,c]);
+        if(r===start && board[r+2*dir][c]==='.') moves.push([r+2*dir,c]);
+      }
+      for(const dc of [-1,1]){
+        if(inBounds(r+dir,c+dc) && isEnemy(board[r+dir][c+dc],color))
+          moves.push([r+dir,c+dc]);
+      }
+    } else if(type==='n'){
+      for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])
+        add(r+dr,c+dc);
+    } else if(type==='b' || type==='q'){
+      for(const [dr,dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
+        for(let i=1;i<8;i++){ if(!add(r+dr*i,c+dc*i)) break; }
+      }
+    }
+    if(type==='r' || type==='q'){
+      for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){
+        for(let i=1;i<8;i++){ if(!add(r+dr*i,c+dc*i)) break; }
+      }
+    }
+    if(type==='k'){
+      for(const [dr,dc] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])
+        add(r+dr,c+dc);
+    }
+    // filter moves that leave king in check (unless forCheck)
+    if(!forCheck){
+      return moves.filter(([nr,nc])=>{
+        const saved = board[nr][nc];
+        const from = board[r][c];
+        board[nr][nc] = from; board[r][c] = '.';
+        const safe = !isInCheck(color);
+        board[r][c] = from; board[nr][nc] = saved;
+        return safe;
+      });
+    }
+    return moves;
+  }
+
+  function findKing(color){
+    const k = color==='w' ? 'K' : 'k';
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++) if(board[r][c]===k) return [r,c];
+    return null;
+  }
+
+  function isInCheck(color){
+    const king = findKing(color);
+    if(!king) return true;
+    const [kr,kc] = king;
+    const enemy = color==='w' ? 'b' : 'w';
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      if(isOwn(board[r][c],enemy)){
+        const ms = getMoves(r,c,true);
+        if(ms.some(([nr,nc])=>nr===kr && nc===kc)) return true;
+      }
+    }
+    return false;
+  }
+
+  function getAllMoves(color){
+    const all = [];
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      if(isOwn(board[r][c],color)){
+        for(const m of getMoves(r,c)) all.push([[r,c],m]);
+      }
+    }
+    return all;
+  }
+
+  function isCheckmate(color){
+    return isInCheck(color) && getAllMoves(color).length===0;
+  }
+  function isStalemate(color){
+    return !isInCheck(color) && getAllMoves(color).length===0;
+  }
+
+  function evaluate(){
+    let score = 0;
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      const p = board[r][c];
+      if(p==='.') continue;
+      const type = p.toLowerCase();
+      const val = VALUES[type] || 0;
+      const pst = PST[type] || Array(64).fill(0);
+      const idx = r*8+c;
+      const flip = isWhite(p) ? idx : (7-r)*8 + c;
+      if(isWhite(p)) score += val + (pst[flip]||0);
+      else score -= val + (pst[flip]||0);
+    }
+    // slight mobility bonus
+    score += getAllMoves('w').length * 2;
+    score -= getAllMoves('b').length * 2;
+    return score;
+  }
+
+  function minimax(depth, alpha, beta, maximizing){
+    if(depth===0) return evaluate();
+    const color = maximizing ? 'w' : 'b';
+    const moves = getAllMoves(color);
+    if(moves.length===0){
+      if(isInCheck(color)) return maximizing ? -100000 - depth : 100000 + depth;
+      return 0; // stalemate
+    }
+    // simple move ordering: captures first
+    moves.sort((a,b)=>{
+      const ca = board[a[1][0]][a[1][1]] !== '.' ? 1 : 0;
+      const cb = board[b[1][0]][b[1][1]] !== '.' ? 1 : 0;
+      return cb - ca;
+    });
+    if(maximizing){
+      let maxEval = -Infinity;
+      for(const [[fr,fc],[tr,tc]] of moves){
+        const saved = board[tr][tc], piece = board[fr][fc];
+        board[tr][tc] = piece; board[fr][fc] = '.';
+        // promotion
+        if(piece==='P' && tr===0) board[tr][tc]='Q';
+        if(piece==='p' && tr===7) board[tr][tc]='q';
+        const ev = minimax(depth-1, alpha, beta, false);
+        board[fr][fc] = piece; board[tr][tc] = saved;
+        maxEval = Math.max(maxEval, ev);
+        alpha = Math.max(alpha, ev);
+        if(beta <= alpha) break;
+      }
+      return maxEval;
+    } else {
+      let minEval = Infinity;
+      for(const [[fr,fc],[tr,tc]] of moves){
+        const saved = board[tr][tc], piece = board[fr][fc];
+        board[tr][tc] = piece; board[fr][fc] = '.';
+        if(piece==='P' && tr===0) board[tr][tc]='Q';
+        if(piece==='p' && tr===7) board[tr][tc]='q';
+        const ev = minimax(depth-1, alpha, beta, true);
+        board[fr][fc] = piece; board[tr][tc] = saved;
+        minEval = Math.min(minEval, ev);
+        beta = Math.min(beta, ev);
+        if(beta <= alpha) break;
+      }
+      return minEval;
+    }
+  }
+
+  function aiMove(){
+    if(gameOver || turn!=='b') return;
+    aiThinking = true;
+    statusEl.textContent = '';
+    pBlack.classList.add('active'); pWhite.classList.remove('active');
+    updateTurnHints();
+    setTimeout(()=>{
+      const moves = getAllMoves('b');
+      if(moves.length===0){
+        endGame();
+        return;
+      }
+      let bestScore = Infinity, bestMoves = [];
+      for(const m of moves){
+        const [[fr,fc],[tr,tc]] = m;
+        const saved = board[tr][tc], piece = board[fr][fc];
+        board[tr][tc] = piece; board[fr][fc] = '.';
+        if(piece==='p' && tr===7) board[tr][tc]='q';
+        const score = minimax(2, -Infinity, Infinity, true);
+        board[fr][fc] = piece; board[tr][tc] = saved;
+        if(score < bestScore){ bestScore = score; bestMoves = [m]; }
+        else if(score === bestScore) bestMoves.push(m);
+      }
+      const chosen = bestMoves[Math.floor(Math.random()*bestMoves.length)];
+      aiThinking = false;
+      makeMove(chosen[0][0],chosen[0][1],chosen[1][0],chosen[1][1], true);
+    }, 350);
+  }
+
+  function makeMove(fr,fc,tr,tc, isAI){
+    const piece = board[fr][fc];
+    const captured = board[tr][tc];
+    if(captured !== '.'){
+      if(isAI) capturedByAbhi.push(captured); // Abhi took user's piece
+      else capturedByUser.push(captured); // user took Abhi's piece
+      updateCapturedUI();
+    }
+    board[tr][tc] = piece;
+    board[fr][fc] = '.';
+    if(piece==='P' && tr===0) board[tr][tc]='Q';
+    if(piece==='p' && tr===7) board[tr][tc]='q';
+    lastMove = [[fr,fc],[tr,tc]];
+    selected = null; legalMoves = [];
+    turn = turn==='w' ? 'b' : 'w';
+    render();
+    if(isCheckmate(turn)){
+      gameOver = true;
+      statusEl.textContent = turn==='w' ? 'Checkmate! Abhi wins 🏆' : 'Checkmate! You win! (rare)';
+      pWhite.classList.remove('active'); pBlack.classList.remove('active');
+      updateTurnHints();
+      return;
+    }
+    if(isStalemate(turn)){
+      gameOver = true;
+      statusEl.textContent = 'Stalemate — Draw';
+      updateTurnHints();
+      return;
+    }
+    if(turn==='b'){
+      statusEl.textContent = '';
+      pBlack.classList.add('active'); pWhite.classList.remove('active');
+      updateTurnHints();
+      aiMove();
+    } else {
+      statusEl.textContent = '';
+      pWhite.classList.add('active'); pBlack.classList.remove('active');
+      updateTurnHints();
+    }
+  }
+
+  function endGame(){
+    gameOver = true;
+    if(isInCheck('w')) statusEl.textContent = 'Checkmate! Abhi wins 🏆';
+    else if(isInCheck('b')) statusEl.textContent = 'Checkmate! You win!';
+    else statusEl.textContent = 'Game over';
+    aiThinking = false;
+    updateTurnHints();
+  }
+
+  function render(){
+    boardEl.innerHTML = '';
+    for(let r=0;r<8;r++){
+      for(let c=0;c<8;c++){
+        const sq = document.createElement('div');
+        sq.className = 'sq ' + ((r+c)%2===0 ? 'light' : 'dark');
+        const p = board[r][c];
+        if(p!=='.') sq.textContent = PIECES[p] || p;
+        if(lastMove && ((lastMove[0][0]===r&&lastMove[0][1]===c)||(lastMove[1][0]===r&&lastMove[1][1]===c)))
+          sq.classList.add('last');
+        if(selected && selected[0]===r && selected[1]===c) sq.classList.add('highlight');
+        if(legalMoves.some(([nr,nc])=>nr===r&&nc===c)){
+          sq.classList.add('legal');
+          if(board[r][c]!=='.') sq.classList.add('capture');
+        }
+        // highlight king in check
+        if((p==='K' && isInCheck('w')) || (p==='k' && isInCheck('b')))
+          sq.classList.add('check');
+        sq.onclick = () => onSquareClick(r,c);
+        boardEl.appendChild(sq);
+      }
+    }
+  }
+
+  function onSquareClick(r,c){
+    if(gameOver || aiThinking || turn!=='w') return;
+    const p = board[r][c];
+    if(selected){
+      const isLegal = legalMoves.some(([nr,nc])=>nr===r&&nc===c);
+      if(isLegal){
+        makeMove(selected[0],selected[1],r,c,false);
+        return;
+      }
+      if(isOwn(p,'w')){
+        selected = [r,c];
+        legalMoves = getMoves(r,c);
+        render();
+        return;
+      }
+      selected = null; legalMoves = [];
+      render();
+      return;
+    }
+    if(isOwn(p,'w')){
+      selected = [r,c];
+      legalMoves = getMoves(r,c);
+      render();
+    }
+  }
+
+  // UI handlers
+  document.getElementById('chessBtn').onclick = ()=>{
+    document.getElementById('chessOverlay').classList.add('show');
+    document.getElementById('nameScreen').style.display = 'block';
+    document.getElementById('gameScreen').style.display = 'none';
+    document.getElementById('playerName').value = '';
+    document.getElementById('playerName').focus();
+  };
+  document.getElementById('closeChess').onclick = closeOverlay;
+  document.getElementById('closeGameBtn').onclick = closeOverlay;
+  function closeOverlay(){
+    document.getElementById('chessOverlay').classList.remove('show');
+  }
+  document.getElementById('startChess').onclick = ()=>{
+    const name = document.getElementById('playerName').value.trim() || 'Player';
+    playerName = name.substring(0,20);
+    pWhite.textContent = playerName;
+    pBlack.textContent = 'Abhi';
+    document.getElementById('nameScreen').style.display = 'none';
+    document.getElementById('gameScreen').style.display = 'block';
+    initBoard();
+    render();
+    statusEl.textContent = '';
+    pWhite.classList.add('active'); pBlack.classList.remove('active');
+    updateTurnHints();
+  };
+  document.getElementById('newGameBtn').onclick = ()=>{
+    initBoard();
+    render();
+    statusEl.textContent = '';
+    pWhite.classList.add('active'); pBlack.classList.remove('active');
+    updateTurnHints();
+  };
+  document.getElementById('resignBtn').onclick = ()=>{
+    if(gameOver) return;
+    gameOver = true;
+    statusEl.textContent = 'You resigned. Abhi wins 🏆';
+    pWhite.classList.remove('active'); pBlack.classList.remove('active');
+    updateTurnHints();
+  };
+  // Enter key for name
+  document.getElementById('playerName').onkeydown = e=>{
+    if(e.key==='Enter') document.getElementById('startChess').click();
+  };
+})();
 </script>
 </body>
 </html>
